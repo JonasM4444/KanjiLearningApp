@@ -17,28 +17,37 @@ namespace KanjiLearningApp.Services
         {
         }
 
-        public List<Kanji> KanjiLaden()
-        { //kanjiliste aus datei laden und csv datei zu liste parsen
-            Console.WriteLine(Directory.GetCurrentDirectory());
+        StringBuilder sb = new StringBuilder();
+        public void saveListAsCsv(string listName, List<Kanji> list)
+        {
+            foreach (var kanji in list)
+            {
+                sb.AppendLine($"{kanji.id};{kanji.Character};{kanji.Strokes};{kanji.JlptLvl};{kanji.Radical}");
+            }
+            File.WriteAllText($"{listName}.csv", sb.ToString(), Encoding.UTF8);
+        }
+        public List<Kanji> loadKanjiListfromCsv()
+        { 
+            //Console.WriteLine(Directory.GetCurrentDirectory());
 
             if (File.Exists("Data\\KanjiAll2.csv"))
             {
-                string[] kanjiListe = File.ReadAllLines("Data\\KanjiAll2.csv", Encoding.UTF8);
+                string[] kanjiList = File.ReadAllLines("Data\\KanjiAll2.csv", Encoding.UTF8);
 
-                foreach (var eintrag in kanjiListe.Skip(1))
+                foreach (var entry in kanjiList.Skip(1))
                 {
-                    var kanjiListenTeil = eintrag.Split(';');
+                    var kanjiListPart = entry.Split(';');
                     Kanji kanji = new Kanji()
                     {
-                        id = int.Parse(kanjiListenTeil[0]),
+                        id = int.Parse(kanjiListPart[0]),
 
-                        Character = kanjiListenTeil[1],
+                        Character = kanjiListPart[1],
 
-                        Strokes = int.Parse(kanjiListenTeil[2]),
+                        Strokes = int.Parse(kanjiListPart[2]),
 
-                        JlptLvl = int.Parse(kanjiListenTeil[3]),
+                        JlptLvl = int.Parse(kanjiListPart[3]),
 
-                        Radical = kanjiListenTeil[4]
+                        Radical = kanjiListPart[4]
 
                     };
 
@@ -58,30 +67,30 @@ namespace KanjiLearningApp.Services
         {
             return List<T>;
         }*/
-        public List<Jukugo> JukugoLaden()
-        { //load jukugo list from csv
+        public List<Jukugo> loadJukugoListFromCsv()
+        { 
 
 
             if (File.Exists("Data\\Jukugo_20250327_131757.csv"))
             {
                 string[] jukugoArray = File.ReadAllLines("Data\\Jukugo_20250327_131757.csv", Encoding.UTF8);
 
-                foreach (var eintrag in jukugoArray.Skip(1))
+                foreach (var entry in jukugoArray.Skip(1))
                 {
-                    var jukugoListenTeil = eintrag.Split(';');
+                    var jukugoListPart = entry.Split(';');
                     Jukugo jukugo = new Jukugo()
                     {
-                        id = int.Parse(jukugoListenTeil[0]),
+                        id = int.Parse(jukugoListPart[0]),
 
-                        word = jukugoListenTeil[1],
+                        word = jukugoListPart[1],
 
-                        frequency = int.Parse(jukugoListenTeil[2]),
+                        frequency = int.Parse(jukugoListPart[2]),
 
-                        grammaticalFeat = (jukugoListenTeil[3]),
+                        grammaticalFeat = (jukugoListPart[3]),
 
-                        pronunciation = (jukugoListenTeil[4]),
+                        pronunciation = (jukugoListPart[4]),
 
-                        translation = jukugoListenTeil[5]
+                        translation = jukugoListPart[5]
 
                     };
 
@@ -97,7 +106,7 @@ namespace KanjiLearningApp.Services
             }
             return jukugoList;
         }
-        public void KanjiAusgeben(List<Kanji> liste)
+        public void printKanjiFromList(List<Kanji> liste)
         {
             foreach (var e in liste)
             {
